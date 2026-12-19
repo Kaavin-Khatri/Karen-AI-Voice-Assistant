@@ -66,6 +66,9 @@ genai_client = None
 KEY_FILE = "gemini_api_key.txt"
 
 def load_key_from_file():
+    env_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if env_key:
+        return env_key
     if os.path.exists(KEY_FILE):
         try:
             with open(KEY_FILE, "r") as f:
