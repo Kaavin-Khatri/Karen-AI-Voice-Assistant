@@ -21,7 +21,7 @@ Karen features a "Sci-Fi HUD" inspired interface with:
 - **Live Chat Mode**: Continuous listening mode for a hands-free experience.
 
 ### 🧠 AI & Vision Capabilities
-- **Powered by Gemini**: Uses the latest Gemini 2.0 Flash models for smart, concise, and context-aware responses.
+- **Powered by Gemini**: Uses Gemini Flash models for smart, concise, and context-aware responses.
 - **Vision AI (Camera)**: Can "see" through your webcam, describing surroundings or reading text from physical objects.
 - **Screen Analysis**: Captures and analyzes your screen to identify errors, explain content, or read documents.
 - **RAG (Document Analysis)**: "Search my documents" feature to answer questions based on your local files (PDF, TXT, MD, PY).
@@ -66,11 +66,11 @@ cd Karen-AI-Voice-Assistant
 
 ### 3. Install Dependencies
 ```bash
-pip install -r "Karen AI-Voice Assistant/requirements.txt"
+pip install -r "Karen_AI-Voice_Assistant/requirements.txt"
 ```
 
 ### 4. Configure API Key
-Create a file named `gemini_api_key.txt` inside the `Karen AI-Voice Assistant` directory and paste your Gemini API key there.
+Set an environment variable named `GEMINI_API_KEY` to your Gemini API key.
 
 ---
 
@@ -79,7 +79,7 @@ Create a file named `gemini_api_key.txt` inside the `Karen AI-Voice Assistant` d
 Navigate to the project directory and launch the Streamlit app:
 
 ```bash
-cd "Karen AI-Voice Assistant"
+cd "Karen_AI-Voice_Assistant"
 streamlit run streamlit_app.py
 ```
 
