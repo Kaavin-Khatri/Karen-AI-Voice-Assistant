@@ -66,6 +66,9 @@ genai_client = None
 KEY_FILE = "gemini_api_key.txt"
 
 def load_key_from_file():
+    env_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if env_key:
+        return env_key
     if os.path.exists(KEY_FILE):
         try:
             with open(KEY_FILE, "r") as f:
@@ -97,11 +100,8 @@ def ask_genai(query):
     # List of common models to try first
     # PRIORITY: High Quota / Low Latency models first
     models_to_try = [
-        'gemini-2.0-flash-lite',     # High Quota / Low Latency
-        'gemini-2.0-flash',          # Standard
-        'gemini-1.5-flash-8b',       # High efficiency / Very low latency
-        'gemini-1.5-flash',          # Extremely reliable fallback
-        'gemini-flash-latest',       # Generic latest
+        'gemini-3.5-flash-lite',     # Fast and light
+        'gemini-3.8-flash',          # Stronger fallback
     ]
     
     last_error = ""
@@ -467,7 +467,7 @@ def analyze_camera_frame(question="What do you see?"):
         # Convert numpy array (latest_frame is RGB from camera_loop) to PIL Image
         pil_img = Image.fromarray(latest_frame)
         
-        models_to_try = ['gemini-2.0-flash', 'gemini-2.5-flash', 'gemini-2.0-flash-lite']
+        models_to_try = ['gemini-3.8-flash', 'gemini-3.5-flash-lite']
         
         last_error = ""
         for model_name in models_to_try:
@@ -500,7 +500,7 @@ def analyze_screen(question="What is on my screen?"):
         # Load image
         pil_img = Image.open(temp_file)
         
-        models_to_try = ['gemini-2.0-flash', 'gemini-2.5-flash', 'gemini-2.0-flash-lite']
+        models_to_try = ['gemini-3.8-flash', 'gemini-3.5-flash-lite']
         
         last_error = ""
         for model_name in models_to_try:
